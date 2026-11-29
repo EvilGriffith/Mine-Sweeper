@@ -59,4 +59,7 @@ export class Board {
 
         return [board,bombtoret,time]
     }
+    flipBoard(board){
+
+    }
 }
