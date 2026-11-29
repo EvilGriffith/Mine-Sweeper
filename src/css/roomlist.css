@@ -35,10 +35,7 @@
     background-color: white;
     border-radius: 10px;
     opacity: 0.6;
-}
-.setwindowclose{
-    width: 0;
-    height: 0;
+    transition: 0.2s ease-in;
 }
 .setname{
     color:black;

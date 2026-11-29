@@ -3,14 +3,12 @@ import "../css/main.css"
 import "../css/room.css"
 import { Board } from "../classes/Board"
 import { useEffect, useRef, useState } from "react"
-import opencell from "../assets/opencell.png"
-import closecell from "../assets/closecell.png"
 import f from "../assets/flag.png"
 import bombanimation from "../assets/bomb.webp"
 import explor from "../assets/explore.mp3"
 
 export default function Room() {
-    const [width,cof] = useLocation().state
+    const [width,cof,customtime] = useLocation().state
     const init = new Board()
     const [b, bbs,t] = init.createBoard(width,cof)
     const screenwidth = window.innerWidth
@@ -18,7 +16,14 @@ export default function Room() {
 
 
     const [board,setboard] = useState(b)
-    const [time,setTime] = useState(t)
+    const [time,setTime] = useState(() =>{
+        if(customtime){
+            return customtime
+        }
+        else{
+            return t
+        }
+    })
     const [minutes,setminutes] = useState(0)
     const [seconds,setseconds] = useState(0)
     const [bombs,setbombs] = useState(bbs)
@@ -52,7 +57,14 @@ export default function Room() {
     const restart = () => {
         const init = new Board()
         const [b, bbs] = init.createBoard(width,cof)
-        setTime(t)
+        setTime(() =>{
+            if(customtime){
+                return customtime
+            }
+            else{
+                return t
+            }
+        })
         setboard(b)
         setbombs(bbs)
         setexplore(false)
@@ -169,8 +181,8 @@ export default function Room() {
                     {
                         board.map(({isclose,bombis,around,flag},i) => {
                             return(
-                                <div className="cell" style={{
-                                    backgroundImage: `url(${explore && bombis ? `${bombanimation}?t=${Date.now()}` : flag ? f : isclose ? closecell : opencell})`}} 
+                                <div className={isclose ? "closecell": "opencell"} style={{
+                                    backgroundImage: `url(${explore && bombis ? `${bombanimation}?t=${Date.now()}` : flag ? f : ""})`}} 
                                     
                                     onPointerDown={(e) => {
                                         e.preventDefault()
