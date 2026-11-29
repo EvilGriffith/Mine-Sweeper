@@ -219,13 +219,19 @@ export default function Room() {
                                     !isclose && <div style={{
                                         fontSize: 
                                         screenwidth > 500 ? 
+
+                                        width < 16 ? "40px" : 
                                         width == 16 ? "30px":
-                                        width == 32 ? "15px":
-                                        width == 40 ? "17px" : "10px":
+                                        width > 16 <= 32 ? "15px":
+                                        width > 32 <= 40 ? "17px" : "10px"
+
+                                                    :
+
+                                        width < 16 ? "30px" :
                                         width == 16 ? "21px":
-                                        width == 32 ? "10px":
-                                        width == 40 ? "8px" : 
-                                        width < 16 ? "60px" : "30px",
+                                        width > 16 <= 32 ? "10px":
+                                        width > 32 <= 40 ? "8px" : "8px",
+
                                         color: 
                                         around == 1 ? "blue":
                                         around == 2 ? "green":
