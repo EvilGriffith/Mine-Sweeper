@@ -212,12 +212,13 @@ export default function Room() {
                                         width == 40 ? "17px" : "10px":
                                         width == 16 ? "21px":
                                         width == 32 ? "10px":
-                                        width == 40 ? "8px" : "10px",
+                                        width == 40 ? "8px" : 
+                                        width < 16 ? "60px" : "30px",
                                         color: 
                                         around == 1 ? "blue":
                                         around == 2 ? "green":
                                         around == 3 ? "red":
-                                        around == 4 ? "violet":
+                                        around == 4 ? "blueviolet":
                                         around == 5 ? "brown" : "brown"
                                     }}>{around}</div>
                                 }</div>
