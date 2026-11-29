@@ -3,7 +3,7 @@ import { AppRoute } from "./components/approute"
 
 export const App = () => {
     return(
-        <BrowserRouter>
+        <BrowserRouter basename="/Mine-Sweeper">
             <AppRoute/>
         </BrowserRouter>
     )
