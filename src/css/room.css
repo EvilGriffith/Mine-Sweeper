@@ -139,8 +139,8 @@
         aspect-ratio: 1/1;
         gap: 0;
         display: grid;
-        margin-left: 2%;
-        margin-top: 2%;
+        margin-left: 1.4%;
+        margin-top: 1%;
         opacity: 1;
         float: left;
     }
@@ -166,7 +166,7 @@
         font-size: 20px;
     }
     .restart{
-        margin-top: 6%;
+        margin-top: 3%;
         color: white;
         font-size: 20px;
         border: 2px solid white;
