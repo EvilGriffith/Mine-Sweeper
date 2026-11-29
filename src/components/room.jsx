@@ -9,12 +9,9 @@ import explor from "../assets/explore.mp3"
 
 export default function Room() {
     const [width,cof,customtime] = useLocation().state
-    const init = new Board()
-    const [b, bbs,t] = init.createBoard(width,cof)
+    const createboarder = new Board()
+    const [b, bbs,t] = createboarder.createBoard(width,cof)
     const screenwidth = window.innerWidth
-
-
-
     const [board,setboard] = useState(b)
     const [time,setTime] = useState(() =>{
         if(customtime){
@@ -28,7 +25,6 @@ export default function Room() {
     const [seconds,setseconds] = useState(0)
     const [bombs,setbombs] = useState(bbs)
     const [explore,setexplore] = useState(false)
-    const [exid,setexid] = useState(0)
     const [gameover,setgameover] = useState(1)
     const audioRef = useRef(null)
     const pressTimer = useRef(null)
@@ -68,7 +64,6 @@ export default function Room() {
         setboard(b)
         setbombs(bbs)
         setexplore(false)
-        setexid(0)
         setgameover(1)
         const audio = audioRef.current
         audio.pause()
@@ -80,7 +75,6 @@ export default function Room() {
         audio.play().catch(error => {
             console.log(error)
         })
-        setexid(exid+1)
         setexplore(true)
         setgameover(0)
     }
@@ -182,7 +176,18 @@ export default function Room() {
                         board.map(({isclose,bombis,around,flag},i) => {
                             return(
                                 <div className={isclose ? "closecell": "opencell"} style={{
-                                    backgroundImage: `url(${explore && bombis ? `${bombanimation}?t=${Date.now()}` : flag ? f : ""})`}} 
+                                    backgroundImage: `url(${explore && bombis ? `${bombanimation}?t=${Date.now()}` : flag ? f : ""})`,
+                                    borderWidth: screenwidth < 500 ? 
+                                   
+                                    width <= 16 ? "2px" :
+                                    width <= 32 ? "1px":
+                                    width <= 40 ? "1px": "1px"
+                                    :
+                                    width <= 16 ? "4px":
+                                    width <= 32 ? "2px":
+                                    width <= 40 ? "1px": "1px" 
+                            
+                                }} 
                                     
                                     onPointerDown={(e) => {
                                         e.preventDefault()
@@ -220,17 +225,15 @@ export default function Room() {
                                         fontSize: 
                                         screenwidth > 500 ? 
 
-                                        width < 16 ? "40px" : 
-                                        width == 16 ? "30px":
-                                        width > 16 <= 32 ? "15px":
-                                        width > 32 <= 40 ? "17px" : "10px"
+                                        width <= 16 ? "40px":
+                                        width <= 32 ? "15px":
+                                        width <= 40 ? "17px" : "10px"
 
                                                     :
 
-                                        width < 16 ? "30px" :
-                                        width == 16 ? "21px":
-                                        width > 16 <= 32 ? "10px":
-                                        width > 32 <= 40 ? "8px" : "8px",
+                                        width <= 16 ? "30px":
+                                        width <= 32 ? "10px":
+                                        width <= 40 ? "8px" : "8px",
 
                                         color: 
                                         around == 1 ? "blue":

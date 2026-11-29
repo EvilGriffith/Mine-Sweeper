@@ -46,7 +46,7 @@
 }
 .closecell{
     background: #9BADB7;
-    border: 3px solid;
+    border-style:solid;
     border-color: #85858A #69696B #69696B #85858A;
     width: 100%;
     height: 100%;
