@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useState,useEffect } from 'react'
 import "../css/roomlist.css"
-import "../css/main.css"
+import "../css/font.css"
 
 
 export default function Roomlist() {

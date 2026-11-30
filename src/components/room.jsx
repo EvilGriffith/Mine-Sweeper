@@ -1,5 +1,5 @@
 import { useLocation } from "react-router-dom"
-import "../css/main.css"
+import "../css/font.css"
 import "../css/room.css"
 import { Board } from "../classes/Board"
 import { useEffect, useRef, useState } from "react"
@@ -231,7 +231,8 @@ export default function Room() {
 
                                                     :
 
-                                        width <= 16 ? "30px":
+                                        width < 16 ? "30px":
+                                        width == 16 ? "20px":
                                         width <= 32 ? "10px":
                                         width <= 40 ? "8px" : "8px",
 
