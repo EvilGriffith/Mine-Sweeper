@@ -90,7 +90,8 @@
 .gameover{
     margin-top: 50%;
     color: white;
-    font-size: 30px;
+    font-size: 25px;
+    transition: 0.2s ease-in;
 }
 .restart{
     color: white;

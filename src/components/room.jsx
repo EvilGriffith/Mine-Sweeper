@@ -152,6 +152,30 @@ export default function Room() {
         }
     }
 
+    const randomPhrase = (num) => {
+        const randomnum = Math.floor(Math.random() * 3)
+        if(num == 0){
+            switch (randomnum){
+                case 0:
+                    return "Try Again.."
+                case 1:
+                    return "Explosion!!!"
+                case 2:
+                    return "Wait, the bomb was here?"
+            }
+        }
+        if(num == 2){
+            switch(randomnum){
+                case 0:
+                    return "The Best"
+                case 1:
+                    return "The First into Demining!!!"
+                case 2:
+                    return "So easy?"
+            }
+        }
+    }
+
     const stayflag = (i) => {
         if(gameover == 1){
             const copyboard = board.map(cell => ({ ...cell }))
@@ -256,7 +280,12 @@ export default function Room() {
                         time > 10 ? "white" : "red",
                         marginLeft: '4px'
                     }}>{minutes}:{seconds < 10 ? "0" + seconds : seconds}</div></div>
-                    <div className="gameover">{gameover == 0 ? "Game Over" : gameover == 1 ?"Game Continue" : gameover == 2 ? "Game Win" : "Game Win"}</div>
+                    <div className="gameover" style={{
+                        color:
+                        gameover == 0 ? "red":
+                        gameover == 1 ? "white":
+                        gameover == 2 ? "green" : ""
+                    }}>{gameover == 0 ?  randomPhrase(0) : gameover == 1 ?"Try it!" : gameover == 2 ? randomPhrase(2) : ""}</div>
                     <div className="restart" onClick={restart}>Restart</div>
                 </div>
             </div>
