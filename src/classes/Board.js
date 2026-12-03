@@ -11,7 +11,7 @@ export class Board {
         let board = []
         const playercof = cof
         const S = width * width
-        let bombs = 2
+        let bombs = Math.floor(S * playercof)
         const bombtoret = bombs
         for(let i = 0; i < S; i++){
             board.push(new Cell(true,false,null,false))
