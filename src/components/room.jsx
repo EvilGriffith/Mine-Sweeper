@@ -1,4 +1,4 @@
-import { useLocation } from "react-router-dom"
+import { Link, useLocation } from "react-router-dom"
 import "../css/font.css"
 import "../css/room.css"
 import { Board } from "../classes/Board"
@@ -90,6 +90,10 @@ export default function Room() {
 
     return(
         <div className="back">
+            {screenwidth > 500 ? (<div className="navbar">
+                <Link to="/" className="logo">Mine Sweeper</Link>
+                <div className="tag">create by <a href="https://github.com/EvilGriffith" target="_blank" rel="noopener noreferrer" className="myurl">EvilGriffth</a></div>
+            </div>) : (<></>)}
             <div className="boardwin">
                 <div className="board" style={{"--board-size": width}}>
                     <audio ref={audioRef} src={explor} preload="auto"/>

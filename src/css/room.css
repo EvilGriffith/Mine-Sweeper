@@ -66,6 +66,33 @@
     background-size: cover;
     text-align: center;
 }
+.navbar{
+    width: 100vw;
+    height: 6vh;
+    background-color: black;
+    position: absolute;
+    top: 0;
+    display: flex;
+    align-items: center;
+}
+.logo{
+    color: white;
+    margin-left: 5%;
+    font-size: 20px;
+    user-select: none;
+    text-decoration: none;
+}
+.tag{
+    color: white;
+    margin-left: 70%;
+}
+.myurl{
+    color: white;
+    text-decoration: none;
+}
+.logo:hover{
+    cursor: pointer;
+}
 .closecell:hover{
     cursor: pointer;
 }
@@ -74,7 +101,7 @@
     height: 96%;
     float: right;
     margin-right: 2%;
-    margin-top: 2%;
+    margin-top: 1%;
     background-color: black;
     border-radius: 10px;
     display: flex;
