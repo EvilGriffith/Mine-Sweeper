@@ -65,11 +65,11 @@ export default function Room() {
         if(num == 0){
             switch (randomnum){
                 case 0:
-                    return "Try Again.."
+                    return "Try again.."
                 case 1:
-                    return "Explosion!!!"
-                case 2:
                     return "Wait, the bomb was here?"
+                case 2:
+                    return "Explosion!!!"
             }
         }
         if(num == 2){
@@ -147,9 +147,9 @@ export default function Room() {
                                         fontSize: 
                                         screenwidth > 500 ? 
 
-                                        width <= 16 ? "40px":
+                                        width <= 16 ? "32px":
                                         width <= 32 ? "15px":
-                                        width <= 40 ? "17px" : "10px"
+                                        width <= 40 ? "15px" : "10px"
 
                                                     :
 
@@ -182,7 +182,8 @@ export default function Room() {
                         color:
                         gameover == 0 ? "red":
                         gameover == 1 ? "white":
-                        gameover == 2 ? "green" : ""
+                        gameover == 2 ? "green" : "",
+                        fontSize:  "20px"
                     }}>{gameover == 0 ?  randomPhrase(0) : gameover == 1 ?"Try it!" : gameover == 2 ? randomPhrase(2) : ""}</div>
                     <div className="restart" onClick={restart}>Restart</div>
                 </div>
